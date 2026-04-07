@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classify — Settings</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">C</div><div><div class="app-name">Classify</div><div class="small">Schedule & reminders</div></div></div>
+      <nav class="nav">
+        <a href="/html/home.html">🏠 Home</a>
+        <a href="/html/calendar.html">🗓 Calendar</a>
+        <a href="/html/reminder.html">🔔 Reminders</a>
+        <a href="/html/setting.html" class="active">⚙️ Settings</a>
+      </nav>
+      <div class="footer-left">
+        <div class="small" id="userRoleLabel">Not signed in</div>
+        <a href="#" id="logout-link" class="small">Logout</a>
+      </div>
+    </aside>
+
+    <main class="container">
+      <div class="topbar">
+        <div><h2 class="h1">Settings</h2><div class="small">Profile & account</div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Profile</h3>
+        <form id="profileForm">
+          <label class="small">Name</label><input id="profileName" type="text" />
+          <label class="small" style="margin-top:8px">Email</label><input id="profileEmail" type="email" />
+          <label class="small" style="margin-top:8px">Department / Course</label><input id="profileDept" type="text" />
+          <div style="margin-top:12px"><button class="btn primary" id="btnSaveProfile" type="button">Save</button>
+          <button class="btn" id="btnLogout" type="button">Logout</button></div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classify — Landing</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app" id="app-root" aria-live="polite">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">C</div><div><div class="app-name">Classify</div><div class="small">Schedule & reminders</div></div></div>
+      <nav class="nav">
+        <a href="/html/home.html">🏠 Home</a>
+        <a href="/html/calendar.html">🗓 Calendar</a>
+        <a href="/html/reminder.html">🔔 Reminders</a>
+        <a href="/html/setting.html">⚙️ Settings</a>
+      </nav>
+      <div class="footer-left">
+        <div class="small">v1.0</div>
+        <a href="#" id="logout-link" class="small">Logout</a>
+      </div>
+    </aside>
+
+    <main class="container">
+      <div class="center-wrap" style="gap:18px">
+        <div style="text-align:center">
+          <h1 class="h1">Classify</h1>
+          <div class="small" style="margin-top:6px">Your class schedule & reminders</div>
+        </div>
+
+        <div style="margin-top:20px">
+          <button id="btnGetStarted" class="get-started">Get Started</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginOverlay" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:60">
+    <div class="card" style="width:720px;max-width:94%;display:grid;grid-template-columns:1fr 320px;gap:14px">
+      <div>
+        <h2 style="margin-top:0">Sign in</h2>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <button id="btnRoleStudent" class="btn" aria-pressed="true">Student</button>
+          <button id="btnRoleTeacher" class="btn">Teacher</button>
+        </div>
+
+        <form id="loginForm">
+          <label class="small">Email</label>
+          <input id="loginEmail" type="email" required />
+          <label class="small" style="margin-top:8px">Password</label>
+          <input id="loginPass" type="password" required />
+          <div id="extraField" style="margin-top:8px">
+            <label class="small" id="extraLabel">Department</label>
+            <input id="loginExtra" type="text" />
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn primary" type="submit">Sign in</button>
+            <button class="btn" id="btnLoginCancel" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div style="background:var(--card);padding:12px;border-radius:8px">
+        <ul class="small">
+          <li> <h3> sign in and get the information you want.</h3></li>
+          <li> <h3>control your schedule with easy features.</h3> </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bellAudio" src="assets/bell.mp3" preload="auto"></audio>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

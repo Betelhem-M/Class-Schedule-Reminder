@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classify — Calendar</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">C</div><div><div class="app-name">Classify</div><div class="small">Schedule & reminders</div></div></div>
+      <nav class="nav">
+        <a href="/html/home.html">🏠 Home</a>
+        <a href="/html/calendar.html" class="active">🗓 Calendar</a>
+        <a href="/html/reminder.html">🔔 Reminders</a>
+        <a href="/html/setting.html">⚙️ Settings</a>
+      </nav>
+      <div class="footer-left">
+        <div class="small" id="userRoleLabel">Not signed in</div>
+        <a href="#" id="logout-link" class="small">Logout</a>
+      </div>
+    </aside>
+
+    <main class="container">
+      <div class="topbar">
+        <div><h2 class="h1">Calendar</h2><div class="small">Monthly view — weekly recurring events</div></div>
+        <div class="top-actions">
+          <button id="prevMonth" class="btn">←</button>
+          <button id="nextMonth" class="btn">→</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div id="monthLabel" class="h1"></div>
+          <div class="small" id="monthSubtitle"></div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Events on selected date</h3>
+        <div id="dayEventList" class="small"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/calendar.js"></script>
+</body>
+</html>

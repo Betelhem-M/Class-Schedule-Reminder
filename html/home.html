@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classify — Home</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app" id="app-root">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">C</div><div><div class="app-name">Classify</div><div class="small">Schedule & reminders</div></div></div>
+      <nav class="nav">
+        <a href="/html/home.html" class="active">🏠 Home</a>
+        <a href="/html/calendar.html">🗓 Calendar</a>
+        <a href="/html/reminder.html">🔔 Reminders</a>
+        <a href="/html/setting.html">⚙️ Settings</a>
+      </nav>
+      <div class="footer-left">
+        <div class="small" id="userRoleLabel">Not signed in</div>
+        <a href="#" id="logout-link" class="small">Logout</a>
+      </div>
+    </aside>
+
+    <main class="container">
+      <div class="topbar">
+        <div><h2 class="h1">Weekly Schedule</h2><div class="small">View the week — teachers can edit</div></div>
+        <div class="top-actions">
+          <button id="btnNewClass" class="btn primary">New Class</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="week-grid" id="weekGrid" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Upcoming</h3>
+        <div id="upcomingList" class="small"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New/Edit class modal -->
+  <div id="classModal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:60">
+    <div class="card" style="width:520px;max-width:94%">
+      <h3 id="classModalTitle">Add Class</h3>
+      <form id="classForm">
+        <label class="small">Course</label><input id="fCourse" type="text" required />
+        <label class="small" style="margin-top:8px">Instructor</label><input id="fInstructor" type="text" required />
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <div style="flex:1"><label class="small">Day</label>
+            <select id="fDay" required>
+              <option value="">Choose</option>
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+            </select>
+          </div>
+          <div style="flex:1"><label class="small">Start time</label><input id="fTime" type="time" required /></div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+          <label class="small">Active</label>
+          <div id="fActive" class="switch on"><div class="dot"></div></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn primary" type="submit">Save</button>
+          <button class="btn" id="btnClassCancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <audio id="bellAudio" src="assets/bell.mp3" preload="auto"></audio>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
